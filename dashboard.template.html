@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StackSample · Phân cụm câu hỏi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#152c40;font:15px/1.5 "Segoe UI",sans-serif}
+header{background:#102b3d;color:white;border-top:4px solid #30c9b4}main,.wrap{max-width:1180px;margin:auto;padding:24px}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px}h2{font-size:20px;margin-bottom:14px}h3{margin:14px 0 6px}
+small,.note{color:#536979;font-size:13px}header small{letter-spacing:2px;font-weight:700;color:#71dfd1}
+header p{color:#c8dae3}section{background:white;border:1px solid #dae4e9;padding:22px;border-radius:15px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+select,button,input,textarea{font:inherit;color:inherit;background:white;padding:10px 14px;border:1px solid #bacbd6;border-radius:8px;max-width:100%}
+button,select{cursor:pointer}select{color:#16364a}button:hover,tr[data-i]:hover{background:#edf7f6}
+.active,button.primary{background:#00695f;color:white;border-color:#00695f}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;border-bottom:1px solid #e6edf1}th{color:#526778;font-size:13px}td:first-child,th:first-child{text-align:left}
+.scroll{overflow:auto;margin-bottom:12px}tr[data-i]{cursor:pointer}tr.chosen{background:#e7f7f4}
+.a{color:#385bc0}.b{color:#007467}b{font-weight:650}
+.bar{display:grid;grid-template-columns:58px 1fr 66px;width:100%;padding:6px;align-items:center;font-size:14px;border:1px solid transparent;text-align:left}
+.bar span{background:#eaf0f4;border-radius:4px}.bar i{display:block;border-radius:4px;height:13px;background:#07877b}.bar strong{text-align:right}
+.bar.selected{border-color:#4e9f98;background:#eefaf7}.chip{display:inline-block;border-radius:5px;background:#edf2fa;padding:4px 8px;margin:2px;font-size:13px}
+a{color:#155c8c;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}li{margin:6px 0}ul{padding-left:18px}
+input,textarea{width:100%;margin:5px 0 12px}textarea{resize:vertical}#answer{margin-top:12px;color:#00695f;font-weight:600}
+svg{width:100%;height:auto}footer{text-align:center;padding:20px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main,.wrap{padding:12px}section{padding:14px}th,td{padding:9px}}
+nav{background:#102b3d;display:flex;gap:6px;overflow:auto;padding:0 max(12px,calc((100% - 1132px)/2))}
+nav button{border:0;background:transparent;color:#cadbe4;border-radius:6px 6px 0 0;white-space:nowrap}
+nav button:hover{background:#29485e}nav .active{background:#f2f5f7;color:#00695f;font-weight:700}
+[hidden]{display:none!important}
+.space{margin-top:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:12px;margin:14px 0}
+.cards div{background:#eff6f7;border-radius:10px;padding:14px}
+.cards strong{display:block;font-size:22px;line-height:1.4}
+#cloud{width:100%;height:440px;touch-action:pan-y;cursor:crosshair}
+#mapWrap{position:relative}#tip{position:absolute;pointer-events:none;background:#102b3d;color:white;font-size:13px;border-radius:7px;padding:8px;max-width:min(300px,90%);z-index:1}
+#key{display:flex;flex-wrap:wrap;gap:6px}#key button{font-size:13px;padding:5px 9px;border-left-width:6px}
+#jobs .scroll{max-height:460px}#jobs thead{position:sticky;top:0;background:white}
+#curves canvas{width:100%;height:270px}
+#profile h2{margin-bottom:4px}#profile p{font-size:13px;color:#536979}
+summary{cursor:pointer}#cleaned{overflow-wrap:anywhere}#cleaned p{margin:10px 0}
+</style>
+<header><div class="wrap row"><div><small>STACKSAMPLE &nbsp; / &nbsp; K-MEANS</small><h1>Phân cụm câu hỏi lập trình</h1><p id="subtitle"></p></div><select id="run" aria-label="Thực nghiệm"></select></div></header>
+<nav id="tabs" aria-label="Chức năng"></nav>
+<main>
+<div id="home">
+<section><h2>So sánh hai cách biểu diễn văn bản</h2><div class="scroll"><table><thead><tr><th>Đầu vào</th><th>Silhouette</th><th>Khớp thẻ chính</th><th>Cụm lớn nhất</th><th>Vòng lặp</th><th>Thời gian</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p id="method" class="note"></p></section>
+<div class="grid"><section><div class="row"><h2>Phân bố câu hỏi</h2><div><button id="A">A</button> <button id="B">B</button></div></div><p class="note">Chọn một thanh để xem từ khóa và câu hỏi tiêu biểu.</p><div id="bars"></div></section>
+<section id="profile"></section></div>
+</div>
+<div id="try" hidden><div class="grid"><section><h2>Thử câu hỏi mới</h2>
+<form id="demo"><label>Tiêu đề tiếng Anh<input id="title" required maxlength="500" value="How to open a new activity in Android?"></label>
+<label>Mô tả bằng văn bản thuần<textarea id="body" rows="3" maxlength="6000">My Android app crashes when starting another activity with an intent.</textarea></label>
+<button class="primary">Gán cụm A và B</button></form><div id="answer" aria-live="polite"></div><p class="note">Dùng tâm đã học và khoảng cách Euclid. Nội dung chỉ được xử lý trong trình duyệt.</p></section>
+<section><h2>Tiêu đề tương tự trong mẫu</h2><p class="note">So sánh cosine trên TF-IDF của tiêu đề gốc, không dùng thẻ. Bấm Gán cụm để cập nhật.</p><ol id="related"></ol></section></div></div>
+<section id="map" hidden><div class="row"><h2>Bản đồ câu hỏi</h2><div><select id="mapMode" aria-label="Đầu vào"><option value="A">A · Tiêu đề</option><option value="B">B · Tiêu đề + mô tả</option></select> <button id="resetZoom">Đặt lại</button> <button id="png">Tải PNG</button></div></div>
+<p id="variance" class="note"></p><div id="mapWrap"><canvas id="cloud" aria-label="Phân cụm 2D"></canvas><div id="tip" hidden></div></div><div id="key"></div>
+<p class="note">Di chuột để xem câu hỏi. Cuộn trên bản đồ để phóng to, chọn màu để lọc cụm, bấm vào điểm để xem hồ sơ. Phép chiếu chỉ minh họa, thuật toán học trên toàn bộ vector.</p></section>
+<div id="eda" hidden><section><h2>Mẫu câu hỏi StackSample</h2><div class="cards" id="sampleStats"></div><div id="years"></div></section>
+<div class="grid"><section><h2>Từ phổ biến trong tiêu đề</h2><div id="terms"></div></section><section id="cleaned"></section></div></div>
+<div id="study" hidden>
+<section><h2>Độ dịch chuyển tâm lớn nhất</h2><p class="note">Trục dọc theo thang logarit · ngưỡng hội tụ 0,0001</p><div id="chart" style="max-width:650px;margin:auto"></div><div id="legend"></div></section>
+<section><h2>Khảo sát số cụm K</h2><div class="scroll"><table><thead><tr><th>Phiên bản</th><th>K</th><th>Silhouette A</th><th>Silhouette B</th><th>Khớp thẻ A</th><th>Khớp thẻ B</th></tr></thead><tbody id="sweep"></tbody></table></div>
+<p class="note">Chọn dòng để xem chi tiết. Silhouette tính trên cùng 1.000 câu. Khớp thẻ là tỷ lệ câu có thẻ phổ biến nhất của cụm trong số câu nối được thẻ. Không so sánh tốc độ giữa YARN và máy cục bộ.</p></section>
+<section class="space"><div class="row"><h2>Thí nghiệm riêng · Bigram và SVD 32 chiều</h2><button id="exportK">Tải 42 lượt chạy</button></div>
+<p class="note" id="studyNote"></p><div class="grid" id="curves"><div><h3>Elbow · Inertia trung bình</h3><canvas id="elbow"></canvas></div><div><h3>Silhouette trung bình</h3><canvas id="scores"></canvas></div></div>
+<p><b class="a">A · Tiêu đề</b>　<b class="b">B · Tiêu đề + mô tả</b></p><div id="trialTable" class="scroll"></div></section></div>
+<section id="jobs" hidden><div class="row"><h2>Nhật ký Hadoop YARN</h2><select id="jobRun" aria-label="Lần chạy Hadoop"></select><button id="exportJobs">Tải CSV</button></div>
+<p class="note">Dữ liệu đã ghi nhận trên một máy. Thời gian job tính từ Running job đến completed successfully. Tổng lượt đọc gồm các vòng lặp và bước gán nhãn cuối.</p><p id="retryNote"></p>
+<div id="jobCards" class="cards"></div><div class="scroll" id="jobTable"></div></section>
+<footer class="note"><a href="https://www.kaggle.com/datasets/stackoverflow/stacksample">Stack Overflow · StackSample</a> &nbsp; / &nbsp; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></footer>
+</main>
+<script>
+const db=/*DATA*/;
+const $=id=>document.getElementById(id), fmt=(x,n=0)=>Number(x).toLocaleString('vi-VN',{minimumFractionDigits:n,maximumFractionDigits:n}), pct=x=>fmt(x*100,2)+'%';
+const escapeText=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const label=r=>(r.recipe?'Lọc từ':'Gốc')+' · '+(r.config.engine==='yarn'?'Hadoop YARN':'Cục bộ');
+let run,mode='B',keep;
+function render(i){
+ run=db.runs[i];keep=new Set(run.recipe?.keep);$('run').value=i;
+ $('subtitle').textContent=fmt(run.meta.size)+' câu hỏi  ·  2013–2015  ·  Seed '+run.config.seed;
+ $('method').textContent=(run.recipe?'Loại từ nhiễu và từ xuất hiện dưới 10 câu. B tăng trọng số tiêu đề gấp 3. Giữ tiêu đề cũ nếu lọc hết từ ('+fmt(run.recipe.fallback_count)+' câu).':'TF-IDF chuẩn hóa L2. B thêm tối đa 100 từ mô tả. Tags chỉ dùng để hậu kiểm.')+(run.interrupted?' Thời gian cộng dồn các bước đã xác nhận, không tính lần bị gián đoạn.':'');
+ $('metrics').innerHTML=['A','B'].map(m=>{
+ const s=run[m].stats;
+ return '<tr><td><b class="'+m.toLowerCase()+'">'+(m==='A'?'A · Tiêu đề':'B · Tiêu đề + mô tả')+'</b></td><td>'+fmt(s.silhouette,6)+'</td><td>'+pct(s.dominant_tag_share)+'</td><td>'+pct(s.largest_share)+'</td><td>'+s.iterations+(s.converged==='True'?' ✓':' (giới hạn)')+'</td><td>'+fmt(s.seconds,2)+' s</td></tr>'}).join('');
+ $('sweep').innerHTML=db.runs.map((r,j)=>'<tr data-i="'+j+'" class="'+(i===j?'chosen':'')+'"><td><button>'+label(r)+'</button></td><td>'+r.config.k+'</td><td>'+fmt(r.A.stats.silhouette,6)+'</td><td>'+fmt(r.B.stats.silhouette,6)+'</td><td>'+pct(r.A.stats.dominant_tag_share)+'</td><td>'+pct(r.B.stats.dominant_tag_share)+'</td></tr>').join('');
+ for(const row of $('sweep').rows)row.onclick=()=>render(+row.dataset.i);
+ $('answer').textContent='';profile(0);chart();refresh();
+}
+function profile(k){
+ const list=run[mode].profiles,p=list[k];
+ for(const m of ['A','B'])$(m).className=m===mode?'active':'';
+ $('bars').innerHTML=list.map(t=>'<button class="bar '+(t.cluster===k?'selected':'')+'" data-id="'+t.cluster+'">Cụm '+t.cluster+'<span><i style="width:'+100*t.size/run.meta.size+'%"></i></span><strong>'+fmt(t.size)+'</strong></button>').join('');
+ for(const btn of $('bars').children)btn.onclick=()=>profile(+btn.dataset.id);
+ const chips=(items,tags)=>items.map(([w,n])=>'<span class="chip">'+escapeText(w)+(tags?' · '+fmt(n):'')+'</span>').join('');
+ $('profile').innerHTML='<h2>'+mode+' / Cụm '+k+' · '+escapeText(topic(p))+' · '+pct(p.size/run.meta.size)+'</h2><p>Gợi ý theo thẻ phổ biến nhất sau phân cụm. Dưới 15% được gọi là hỗn hợp.</p><h3>Từ khóa đặc trưng</h3>'+chips(p.keywords,false)+'<h3>Thẻ phổ biến</h3>'+chips(p.tags.slice(0,6),true)+'<h3>Câu hỏi gần tâm</h3><ul>'+p.examples.map(([id,title])=>'<li><a href="https://stackoverflow.com/questions/'+Number(id)+'" target="_blank" rel="noopener">'+escapeText(title)+'</a></li>').join('')+'</ul>';
+}
+function chart(){
+ let max=Math.max(run.A.history.length,run.B.history.length);
+ let s='<svg viewBox="0 0 490 232" role="img" aria-label="Độ dịch chuyển theo vòng lặp">';
+ for(let j=0;j<=5;j++)s+='<text x="2" y="'+(19+36*j)+'" font-size="12">1e−'+j+'</text><path d="M44 '+(15+36*j)+'h430" stroke="'+(j===4?'#bc790a':'#dce6eb')+'" stroke-dasharray="4 3"/>';
+ for(const m of ['A','B']){
+ const pts=run[m].history.map((h,i)=>(44+430*i/Math.max(1,max-1))+','+(15-36*Math.log10(Math.max(.00001,+h.max_shift))));
+ s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+(m==='A'?'#385bc0':'#007467')+'" stroke-width="2.7"/>'}
+ $('chart').innerHTML=s+'<text x="42" y="220" font-size="12">1</text><text x="420" y="220" font-size="12">Vòng '+max+'</text></svg>';
+ $('legend').innerHTML='<b class="a">A · '+run.A.history.length+' vòng</b>　<b class="b">B · '+run.B.history.length+' vòng</b><p class="note">Giá trị dưới 0,00001 được hiển thị tại đáy biểu đồ.</p>';
+}
+function tokens(text){
+ return (text.toLowerCase().match(/(?<!\w)(?:[cf]#|c\+\+|\.net|[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*)/g)||[]).filter(t=>!db.stop.includes(t))
+}
+function predict(m,title,desc){
+ let head=tokens(title).filter(t=>Object.hasOwn(db.idf,t));
+ let body=tokens(desc.replace(/https?:\/\/\S+/g,' ')).slice(0,100).filter(t=>Object.hasOwn(db.idf,t));
+ if(run.recipe){
+ const filtered=head.filter(t=>keep.has(t));if(filtered.length)head=filtered;
+ body=body.filter(t=>keep.has(t))}
+ if(!head.length)return null;
+ const v=new Map();
+ for(const t of head)v.set(t,(v.get(t)||0)+(m==='B'&&run.recipe?run.recipe.title_weight:1));
+ if(m==='B')for(const t of body)v.set(t,(v.get(t)||0)+1);
+ let norm=0;for(const [t,n] of v){const x=n*db.idf[t];v.set(t,x);norm+=x*x}
+ return run[m].centers.map((c,k)=>{
+ let dot=0;for(const [t,x] of v)dot+=x*(Object.hasOwn(c,t)?c[t]:0);
+ return {k,d:Math.sqrt(Math.max(0,1+run[m].norms[k]-2*dot/Math.sqrt(norm)))}
+ }).sort((a,b)=>a.d-b.d)[0]
+}
+$('demo').onsubmit=e=>{
+ e.preventDefault();$('answer').innerHTML=['A','B'].map(m=>{
+ const hit=predict(m,$('title').value,$('body').value);
+ return hit?'<button data-mode="'+m+'" data-id="'+hit.k+'">'+m+' · Cụm '+hit.k+' · d = '+fmt(hit.d,4)+'</button> ':m+' · Không có từ đã học trong tiêu đề. '}).join('');
+ related();
+ for(const b of $('answer').children)b.onclick=()=>{mode=b.dataset.mode;profile(+b.dataset.id);openTab('home');$('profile').scrollIntoView({block:'center'})}
+};
+$('run').innerHTML=db.runs.map((r,i)=>'<option value="'+i+'">'+label(r)+' · K = '+r.config.k+'</option>').join('');
+$('run').onchange=e=>render(+e.target.value);
+for(const m of ['A','B'])$(m).onclick=()=>{mode=m;profile(0)};
+/*EXPLORE*/
+render(0)
+</script></html>

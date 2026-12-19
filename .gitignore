@@ -1,0 +1,10 @@
+runs/
+data/raw/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+settings.local.json
+dashboard.html
+evidence/
+dist/
