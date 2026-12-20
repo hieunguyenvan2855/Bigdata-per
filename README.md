@@ -1,6 +1,32 @@
 # Phân cụm câu hỏi StackSample bằng Hadoop Streaming
 
-Đọc [Bắt đầu](BAT_DAU.md) để mở bản đóng gói và [Demo](DEMO.md) để tập trình bày. Nhấp đúp Mo-Dashboard.cmd hoặc chạy `.\start.ps1 -Engine demo` nếu đã có dashboard.html. Kho Git chỉ chứa mã nguồn và tài liệu. Bản ZIP đầy đủ đi kèm dashboard, ảnh và kết quả thực nghiệm.
+## Mở trên máy khác
+
+Nếu đã clone, chạy `git pull --ff-only` trong thư mục dự án. Nếu tải ZIP, tải bản mới và giải nén vào thư mục riêng. Giữ lại dữ liệu tự chạy nếu có.
+
+Mở **dashboard.html** bằng Chrome hoặc Edge. Kho đã có 8 ảnh trong `evidence/` và kết quả chọn lọc trong `runs/`. Dashboard dùng số liệu đã lưu, không cần tải CSV hoặc bật Hadoop. Xem [kịch bản demo](DEMO.md).
+
+Kiểm tra kết quả với Python 3.11 trong PowerShell
+
+~~~powershell
+.\start.ps1 -Engine test
+.\start.ps1 -Engine verify
+.\start.ps1 -Engine review
+~~~
+
+## Tải dữ liệu và chạy thử Hadoop
+
+Để huấn luyện lại, chạy `python download_data.py` từ thư mục dự án. Cần Python 3.11 trở lên, Internet và khoảng 3 GB trống. Script tải riêng Questions.csv và Tags.csv từ Kaggle vào `data/raw/`, kiểm tra SHA-256 và giữ nguyên tệp đã có. Nếu Kaggle yêu cầu đăng nhập, tải [StackSample](https://www.kaggle.com/datasets/stackoverflow/stacksample) bằng trình duyệt rồi giải nén hai CSV vào đó. Chạy lại script để kiểm tra.
+
+Khi HDFS và YARN đã hoạt động, chạy thử cùng 1.000 câu trên hai môi trường. Mỗi lần dùng thư mục mới vì `runs/extended` và `runs/refined` đã có kết quả của báo cáo.
+
+~~~powershell
+$demo = "runs/demo-$(Get-Date -Format yyyyMMdd-HHmmss)"
+.\start.ps1 -Engine local -Out $demo -Size 1000 -K 3 -Iterations 2
+.\start.ps1 -Engine yarn -Out $demo -Size 1000 -K 3 -Iterations 2
+~~~
+
+Hai lượt thử này không thay đổi dashboard. Để chạy với quy mô của báo cáo, dùng thư mục mới, `-Size 10000 -K 8 -Iterations 60` cho cả hai lệnh.
 
 ## Tái lập từ kho nguồn trống
 
@@ -99,7 +125,7 @@ Lệnh thứ hai dùng lại cùng input với lần chạy local extended nếu
 - Trong local/ hoặc yarn/, mở comparison.csv để xem tổng hợp. seconds đo vòng lặp và gán cuối, gồm ghi tâm, không gồm chuẩn bị dữ liệu và hậu kiểm. A/ và B/ chứa history.csv, centers-*.json, assignments.json (Id → [cụm, khoảng cách bình phương]), profiles.json (từ khóa, thẻ, ví dụ) và stats.json.
 - Chạy trực tiếp trên nền tảng khác bằng python run.py --raw data/raw --out runs/new --engine local --iterations 60.
 
-Nguồn dữ liệu theo tài liệu nhóm: [Stack Overflow / Kaggle StackSample](https://www.kaggle.com/datasets/stackoverflow/stacksample), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Không đưa dữ liệu thô hoặc kết quả chứa nội dung câu hỏi vào Git.
+Nguồn dữ liệu là các tác giả câu hỏi [Stack Overflow / Kaggle StackSample](https://www.kaggle.com/datasets/stackoverflow/stacksample), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Phần dữ liệu trích xuất, làm sạch và chuyển thành vector trong kho được chia sẻ theo cùng giấy phép. Tra cứu bài gốc và tác giả theo liên kết trên dashboard hoặc https://stackoverflow.com/questions/ID với ID là mã câu hỏi. Hai CSV gốc không nằm trong Git.
 
 ## Kiểm tra tính nhất quán
 

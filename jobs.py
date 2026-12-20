@@ -36,8 +36,13 @@ def parse(text):
     return jobs
 
 
+def log_path(target):
+    full = target / "hadoop.log"
+    return full if full.exists() else target / "counters.log"
+
+
 def extract(target, config, sample_size):
-    jobs = parse((target/"hadoop.log").read_text(encoding="utf8", errors="replace"))
+    jobs = parse(log_path(target).read_text(encoding="utf8", errors="replace"))
     for mode in "AB":
         stages = [j["stage"] for j in jobs if j["mode"] == mode]
         expected = ["round-%02d" % i for i in range(1, int(config[mode]["stats"]["iterations"])+1)]

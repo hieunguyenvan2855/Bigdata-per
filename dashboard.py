@@ -5,7 +5,7 @@ from pathlib import Path
 from prepare import STOP
 from evaluate import load
 from worker import norm
-from jobs import extract
+from jobs import extract, log_path
 
 
 def table(path):
@@ -36,7 +36,7 @@ def collect(root, engine, ids):
                           profiles=load(folder/"profiles.json"), history=table(folder/"history.csv"))
     if engine == "yarn":
         data["jobs"] = extract(target, data, len(ids))
-        data["interrupted"] = (target/"hadoop.log").read_text(encoding="utf8",errors="replace").count("Streaming Command Failed!")
+        data["interrupted"] = log_path(target).read_text(encoding="utf8",errors="replace").count("Streaming Command Failed!")
     return data
 
 

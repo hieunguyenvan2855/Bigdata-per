@@ -55,4 +55,4 @@ YARN hiển thị toàn bộ ứng dụng trên cụm, bao gồm lần chạy th
 
 Gói đầy đủ chứa mã, kết quả và mẫu đã xử lý. Không chứa CSV gốc, môi trường Python, node_modules, hồ sơ trình duyệt, lịch sử Git hoặc tất cả checkpoint trung gian. Không dùng resume.py để chạy tiếp bản đã hoàn tất. Các tệp kết quả và ảnh có thông tin máy, tiêu đề câu hỏi và ID. Xem lại trước khi công bố.
 
-Kho mã nguồn chỉ lưu mã và tài liệu. Cần dữ liệu và môi trường đã cấu hình để tái tạo kết quả từ đầu. Xem [README](README.md) và [hướng dẫn review](HUONG_DAN_REVIEW.md).
+Kho Git có sẵn dashboard, ảnh và kết quả chọn lọc. Tệp counters.log chỉ giữ thông tin cần cho dashboard, không chứa đường dẫn HDFS riêng. Chạy `python download_data.py` khi cần hai CSV gốc. Xem [README](README.md) và [hướng dẫn review](HUONG_DAN_REVIEW.md).

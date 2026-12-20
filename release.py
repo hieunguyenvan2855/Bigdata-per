@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT/"dist"
 SOURCE = """README.md HUONG_DAN_REVIEW.md BAT_DAU.md .gitignore
-analytics.py check_dashboard.cjs cluster.py dashboard.py dashboard.template.html
+analytics.py check_dashboard.cjs cluster.py dashboard.py dashboard.template.html download_data.py
 demo.py evaluate.py experiment.py explore.js jobs.py package-lock.json package.json
 prepare.py release.py resume.py review.py run.py settings.example.json start.ps1
 study.cjs test_project.py test_study.cjs verify.py worker.py""".split()
@@ -24,7 +24,7 @@ def results():
             target = base/engine
             if not (target/"comparison.csv").is_file():
                 continue
-            for item in ("config.json","comparison.csv","hadoop.log","resume-path.txt","hdfs.txt"):
+            for item in ("config.json","comparison.csv","hadoop.log","counters.log","resume-path.txt","hdfs.txt"):
                 if (target/item).is_file():
                     yield target/item
             for mode in "AB":

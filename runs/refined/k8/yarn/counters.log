@@ -1,0 +1,466 @@
+packageJobJar:
+2026-12-19 16:35:45,968 INFO mapreduce.Job: Running job: job_1797625873372_0064
+2026-12-19 16:36:04,265 INFO mapreduce.Job: Job job_1797625873372_0064 completed successfully
+HDFS: Number of bytes read=1415300
+HDFS: Number of bytes written=275515
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=1432448
+Failed Shuffles=0
+CPU time spent (ms)=2557
+Output directory: /A/round-01
+packageJobJar:
+2026-12-19 16:36:09,008 INFO mapreduce.Job: Running job: job_1797625873372_0065
+2026-12-19 16:36:29,286 INFO mapreduce.Job: Job job_1797625873372_0065 completed successfully
+HDFS: Number of bytes read=1415300
+HDFS: Number of bytes written=241165
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=1516659
+Failed Shuffles=0
+CPU time spent (ms)=2917
+Output directory: /A/round-02
+packageJobJar:
+2026-12-19 16:36:34,584 INFO mapreduce.Job: Running job: job_1797625873372_0066
+2026-12-19 16:36:53,903 INFO mapreduce.Job: Job job_1797625873372_0066 completed successfully
+HDFS: Number of bytes read=1415300
+HDFS: Number of bytes written=236212
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=1516625
+Failed Shuffles=0
+CPU time spent (ms)=3013
+Output directory: /A/round-03
+packageJobJar:
+2026-12-19 16:36:58,734 INFO mapreduce.Job: Running job: job_1797625873372_0067
+2026-12-19 16:37:17,023 INFO mapreduce.Job: Job job_1797625873372_0067 completed successfully
+HDFS: Number of bytes read=1415300
+HDFS: Number of bytes written=233120
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=1516725
+Failed Shuffles=0
+CPU time spent (ms)=2745
+Output directory: /A/round-04
+packageJobJar:
+2026-12-19 16:37:22,206 INFO mapreduce.Job: Running job: job_1797625873372_0068
+2026-12-19 16:37:41,586 INFO mapreduce.Job: Job job_1797625873372_0068 completed successfully
+HDFS: Number of bytes read=1415300
+HDFS: Number of bytes written=229704
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=1516693
+Failed Shuffles=0
+CPU time spent (ms)=2495
+Output directory: /A/round-05
+packageJobJar:
+2026-12-19 16:37:46,881 INFO mapreduce.Job: Running job: job_1797625873372_0069
+2026-12-19 16:38:06,161 INFO mapreduce.Job: Job job_1797625873372_0069 completed successfully
+HDFS: Number of bytes read=1415300
+HDFS: Number of bytes written=228398
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=1516664
+Failed Shuffles=0
+CPU time spent (ms)=2604
+Output directory: /A/round-06
+packageJobJar:
+2026-12-19 16:38:11,099 INFO mapreduce.Job: Running job: job_1797625873372_0070
+2026-12-19 16:38:29,356 INFO mapreduce.Job: Job job_1797625873372_0070 completed successfully
+HDFS: Number of bytes read=1415300
+HDFS: Number of bytes written=226546
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=1516715
+Failed Shuffles=0
+CPU time spent (ms)=2621
+Output directory: /A/round-07
+packageJobJar:
+2026-12-19 16:38:34,291 INFO mapreduce.Job: Running job: job_1797625873372_0071
+2026-12-19 16:38:52,534 INFO mapreduce.Job: Job job_1797625873372_0071 completed successfully
+HDFS: Number of bytes read=1415300
+HDFS: Number of bytes written=225081
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=1516687
+Failed Shuffles=0
+CPU time spent (ms)=2402
+Output directory: /A/round-08
+packageJobJar:
+2026-12-19 16:38:57,258 INFO mapreduce.Job: Running job: job_1797625873372_0072
+2026-12-19 16:39:16,544 INFO mapreduce.Job: Job job_1797625873372_0072 completed successfully
+HDFS: Number of bytes read=1415300
+HDFS: Number of bytes written=224527
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=1516718
+Failed Shuffles=0
+CPU time spent (ms)=2418
+Output directory: /A/round-09
+packageJobJar:
+2026-12-19 16:39:21,309 INFO mapreduce.Job: Running job: job_1797625873372_0073
+2026-12-19 16:39:39,561 INFO mapreduce.Job: Job job_1797625873372_0073 completed successfully
+HDFS: Number of bytes read=1415300
+HDFS: Number of bytes written=224433
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=1516706
+Failed Shuffles=0
+CPU time spent (ms)=2636
+Output directory: /A/round-10
+packageJobJar:
+2026-12-19 16:39:44,407 INFO mapreduce.Job: Running job: job_1797625873372_0074
+2026-12-19 16:40:02,638 INFO mapreduce.Job: Job job_1797625873372_0074 completed successfully
+HDFS: Number of bytes read=1415300
+HDFS: Number of bytes written=224433
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=1516604
+Failed Shuffles=0
+CPU time spent (ms)=2573
+Output directory: /A/round-11
+packageJobJar:
+2026-12-19 16:40:07,422 INFO mapreduce.Job: Running job: job_1797625873372_0075
+2026-12-19 16:40:20,652 INFO mapreduce.Job: Job job_1797625873372_0075 completed successfully
+HDFS: Number of bytes read=1415300
+HDFS: Number of bytes written=318504
+Launched map tasks=2
+Map input records=10000
+Failed Shuffles=0
+CPU time spent (ms)=921
+Output directory: /A/labels
+packageJobJar:
+2026-12-19 16:40:27,521 INFO mapreduce.Job: Running job: job_1797625873372_0076
+2026-12-19 16:40:46,764 INFO mapreduce.Job: Job job_1797625873372_0076 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=793520
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7656227
+Failed Shuffles=0
+CPU time spent (ms)=3089
+Output directory: /B/round-01
+packageJobJar:
+2026-12-19 16:40:51,693 INFO mapreduce.Job: Running job: job_1797625873372_0077
+2026-12-19 16:41:09,950 INFO mapreduce.Job: Job job_1797625873372_0077 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=764819
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660459
+Failed Shuffles=0
+CPU time spent (ms)=3073
+Output directory: /B/round-02
+packageJobJar:
+2026-12-19 16:41:14,771 INFO mapreduce.Job: Running job: job_1797625873372_0078
+2026-12-19 16:41:34,067 INFO mapreduce.Job: Job job_1797625873372_0078 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=747459
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660417
+Failed Shuffles=0
+CPU time spent (ms)=3169
+Output directory: /B/round-03
+packageJobJar:
+2026-12-19 16:41:38,935 INFO mapreduce.Job: Running job: job_1797625873372_0079
+2026-12-19 16:41:58,231 INFO mapreduce.Job: Job job_1797625873372_0079 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=735423
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660392
+Failed Shuffles=0
+CPU time spent (ms)=2886
+Output directory: /B/round-04
+packageJobJar:
+2026-12-19 16:42:03,052 INFO mapreduce.Job: Running job: job_1797625873372_0080
+2026-12-19 16:42:22,328 INFO mapreduce.Job: Job job_1797625873372_0080 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=726686
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660394
+Failed Shuffles=0
+CPU time spent (ms)=2558
+Output directory: /B/round-05
+packageJobJar:
+2026-12-19 16:42:27,234 INFO mapreduce.Job: Running job: job_1797625873372_0081
+2026-12-19 16:42:45,528 INFO mapreduce.Job: Job job_1797625873372_0081 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=716392
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660449
+Failed Shuffles=0
+CPU time spent (ms)=2840
+Output directory: /B/round-06
+packageJobJar:
+2026-12-19 16:42:50,334 INFO mapreduce.Job: Running job: job_1797625873372_0082
+2026-12-19 16:43:11,710 INFO mapreduce.Job: Job job_1797625873372_0082 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=704550
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660495
+Failed Shuffles=0
+CPU time spent (ms)=3213
+Output directory: /B/round-07
+packageJobJar:
+2026-12-19 16:43:16,758 INFO mapreduce.Job: Running job: job_1797625873372_0083
+2026-12-19 16:43:37,089 INFO mapreduce.Job: Job job_1797625873372_0083 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=691331
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660444
+Failed Shuffles=0
+CPU time spent (ms)=3041
+Output directory: /B/round-08
+packageJobJar:
+2026-12-19 16:43:42,142 INFO mapreduce.Job: Running job: job_1797625873372_0084
+2026-12-19 16:44:01,455 INFO mapreduce.Job: Job job_1797625873372_0084 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=680599
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660528
+Failed Shuffles=0
+CPU time spent (ms)=3025
+Output directory: /B/round-09
+packageJobJar:
+2026-12-19 16:44:06,398 INFO mapreduce.Job: Running job: job_1797625873372_0085
+2026-12-19 16:44:24,654 INFO mapreduce.Job: Job job_1797625873372_0085 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=671200
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660419
+Failed Shuffles=0
+CPU time spent (ms)=3074
+Output directory: /B/round-10
+packageJobJar:
+Streaming Command Failed!
+packageJobJar:
+2026-12-19 17:21:33,579 INFO mapreduce.Job: Running job: job_1797625873372_0087
+2026-12-19 17:21:57,082 INFO mapreduce.Job: Job job_1797625873372_0087 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=664106
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660416
+Failed Shuffles=0
+CPU time spent (ms)=4665
+Output directory: /B/round-11
+packageJobJar:
+2026-12-19 17:22:04,035 INFO mapreduce.Job: Running job: job_1797625873372_0088
+2026-12-19 17:22:27,420 INFO mapreduce.Job: Job job_1797625873372_0088 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=659453
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660527
+Failed Shuffles=0
+CPU time spent (ms)=4572
+Output directory: /B/round-12
+packageJobJar:
+2026-12-19 17:22:33,948 INFO mapreduce.Job: Running job: job_1797625873372_0089
+2026-12-19 17:22:57,334 INFO mapreduce.Job: Job job_1797625873372_0089 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=656737
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660572
+Failed Shuffles=0
+CPU time spent (ms)=4806
+Output directory: /B/round-13
+packageJobJar:
+2026-12-19 17:23:03,868 INFO mapreduce.Job: Running job: job_1797625873372_0090
+2026-12-19 17:23:36,381 INFO mapreduce.Job: Job job_1797625873372_0090 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=655424
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660484
+Failed Shuffles=0
+CPU time spent (ms)=8509
+Output directory: /B/round-14
+packageJobJar:
+2026-12-19 17:23:42,880 INFO mapreduce.Job: Running job: job_1797625873372_0091
+2026-12-19 17:24:06,242 INFO mapreduce.Job: Job job_1797625873372_0091 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=654788
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660424
+Failed Shuffles=0
+CPU time spent (ms)=4088
+Output directory: /B/round-15
+packageJobJar:
+2026-12-19 17:24:12,635 INFO mapreduce.Job: Running job: job_1797625873372_0092
+2026-12-19 17:24:36,033 INFO mapreduce.Job: Job job_1797625873372_0092 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=654582
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660462
+Failed Shuffles=0
+CPU time spent (ms)=4414
+Output directory: /B/round-16
+packageJobJar:
+2026-12-19 17:24:42,933 INFO mapreduce.Job: Running job: job_1797625873372_0093
+2026-12-19 17:25:07,327 INFO mapreduce.Job: Job job_1797625873372_0093 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=654014
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660451
+Failed Shuffles=0
+CPU time spent (ms)=4339
+Output directory: /B/round-17
+packageJobJar:
+2026-12-19 17:25:13,803 INFO mapreduce.Job: Running job: job_1797625873372_0094
+2026-12-19 17:25:37,145 INFO mapreduce.Job: Job job_1797625873372_0094 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=653795
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660528
+Failed Shuffles=0
+CPU time spent (ms)=4055
+Output directory: /B/round-18
+packageJobJar:
+2026-12-19 17:25:43,516 INFO mapreduce.Job: Running job: job_1797625873372_0095
+2026-12-19 17:26:06,909 INFO mapreduce.Job: Job job_1797625873372_0095 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=652550
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660459
+Failed Shuffles=0
+CPU time spent (ms)=4150
+Output directory: /B/round-19
+packageJobJar:
+2026-12-19 17:26:13,261 INFO mapreduce.Job: Running job: job_1797625873372_0096
+2026-12-19 17:26:36,640 INFO mapreduce.Job: Job job_1797625873372_0096 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=650786
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660467
+Failed Shuffles=0
+CPU time spent (ms)=4213
+Output directory: /B/round-20
+packageJobJar:
+2026-12-19 17:26:43,061 INFO mapreduce.Job: Running job: job_1797625873372_0097
+2026-12-19 17:27:07,427 INFO mapreduce.Job: Job job_1797625873372_0097 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=649912
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660456
+Failed Shuffles=0
+CPU time spent (ms)=4167
+Output directory: /B/round-21
+packageJobJar:
+2026-12-19 17:27:13,822 INFO mapreduce.Job: Running job: job_1797625873372_0098
+2026-12-19 17:27:37,226 INFO mapreduce.Job: Job job_1797625873372_0098 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=648767
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660417
+Failed Shuffles=0
+CPU time spent (ms)=4260
+Output directory: /B/round-22
+packageJobJar:
+2026-12-19 17:27:43,474 INFO mapreduce.Job: Running job: job_1797625873372_0099
+2026-12-19 17:28:06,905 INFO mapreduce.Job: Job job_1797625873372_0099 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=647519
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660509
+Failed Shuffles=0
+CPU time spent (ms)=4056
+Output directory: /B/round-23
+packageJobJar:
+2026-12-19 17:28:13,193 INFO mapreduce.Job: Running job: job_1797625873372_0100
+2026-12-19 17:28:36,620 INFO mapreduce.Job: Job job_1797625873372_0100 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=647361
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660433
+Failed Shuffles=0
+CPU time spent (ms)=4105
+Output directory: /B/round-24
+packageJobJar:
+2026-12-19 17:28:42,921 INFO mapreduce.Job: Running job: job_1797625873372_0101
+2026-12-19 17:29:06,404 INFO mapreduce.Job: Job job_1797625873372_0101 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=647339
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660484
+Failed Shuffles=0
+CPU time spent (ms)=4666
+Output directory: /B/round-25
+packageJobJar:
+2026-12-19 17:29:12,805 INFO mapreduce.Job: Running job: job_1797625873372_0102
+2026-12-19 17:29:36,199 INFO mapreduce.Job: Job job_1797625873372_0102 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=647339
+Launched map tasks=2
+Launched reduce tasks=2
+Map input records=10000
+Reduce shuffle bytes=7660512
+Failed Shuffles=0
+CPU time spent (ms)=4621
+Output directory: /B/round-26
+packageJobJar:
+2026-12-19 17:29:43,031 INFO mapreduce.Job: Running job: job_1797625873372_0103
+2026-12-19 17:29:59,344 INFO mapreduce.Job: Job job_1797625873372_0103 completed successfully
+HDFS: Number of bytes read=7956966
+HDFS: Number of bytes written=318735
+Launched map tasks=2
+Map input records=10000
+Failed Shuffles=0
+CPU time spent (ms)=1732
+Output directory: /B/labels
